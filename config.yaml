@@ -63,11 +63,12 @@ retailers:
   - id: jbhifi
     name: JB Hi-Fi
     products:
-      - {model: disc,    url: "https://www.jbhifi.com.au/products/ps5-playstation-5-console"}          # CFI-2100, SKU 835274
+      - {model: disc,    url: "https://www.jbhifi.com.au/products/ps5-playstation-5-slim-console"}          # CFI-2100, SKU 835274
       - {model: digital, url: "https://www.jbhifi.com.au/products/ps5-playstation-5-slim-digital-console-825gb"}  # SKU 835275
       - {model: pro,     url: "https://www.jbhifi.com.au/products/ps5-playstation-5-pro-console"}
 
   - id: ebgames
+    enabled: false   # 4 Dec 2026: refuses automated access from GitHub's servers (HTTP 403 / captcha)
     name: EB Games
     products:
       - {model: disc,    url: "https://www.ebgames.com.au/product/ps5/302139-playstation-5-slim-disc-console"}
@@ -75,6 +76,7 @@ retailers:
       - {model: pro,     url: "https://www.ebgames.com.au/product/ps5/313202-playstation-5-pro-console"}
 
   - id: amazon
+    enabled: false   # 4 Dec 2026: refuses automated access from GitHub's servers (HTTP 403 / captcha)
     name: Amazon AU
     # Amazon's buy box has stable ids; only count it when Amazon AU itself is the seller.
     title_selector: "#productTitle"
@@ -90,6 +92,7 @@ retailers:
       # disc: ASIN not confirmed yet. Add it here once you have the Amazon AU link.
 
   - id: bigw
+    enabled: false   # 4 Dec 2026: refuses automated access from GitHub's servers (HTTP 403 / captcha)
     name: Big W
     seller_must_not_match: ['big w market']
     products:
@@ -109,15 +112,16 @@ retailers:
     products:
       - {model: disc,    url: "https://www.harveynorman.com.au/playstation-5-console-1tb.html"}
       - {model: digital, url: "https://www.harveynorman.com.au/playstation-5-digital-edition-console-825gb.html"}
-      - {model: pro,     url: "https://www.harveynorman.com.au/ps5-playstation-5-pro-console.html", verified: false}  # best guess; WRONG_PAGE tells you if not
+      - {model: pro,     url: "https://www.harveynorman.com.au/ps5-playstation-5-pro-console.html"}   # SKU 168639
 
   - id: goodguys
     name: The Good Guys
-    products:   # The Good Guys doesn't range the Pro
+    products:   # Doesn't range the Pro. 4 Dec: both pages redirect to a PS5 category page (DELISTED) until restocked.
       - {model: disc,    url: "https://www.thegoodguys.com.au/playstation-5-console-slim-166601"}
       - {model: digital, url: "https://www.thegoodguys.com.au/playstation-5-console-digital-edition-slim-171826"}
 
   - id: sony
+    enabled: false   # 4 Dec 2026: refuses automated access from GitHub's servers (HTTP 403 / captcha)
     name: Sony Store AU
     products:
       - {model: disc,    url: "https://store.sony.com.au/playstation-5-console/PLAYSTATION5WSLIM.html"}
@@ -125,6 +129,7 @@ retailers:
       - {model: pro,     url: "https://store.sony.com.au/playstation-5-console/PLAYSTATION5PRO.html"}
 
   - id: gamesmen
+    enabled: false   # 4 Dec 2026: refuses automated access from GitHub's servers (HTTP 403 / captcha)
     name: The Gamesmen
     products:
       - {model: disc,    url: "https://www.gamesmen.com.au/playstation-5-disc-edition-console-slim"}

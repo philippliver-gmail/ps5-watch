@@ -25,6 +25,7 @@ SUSPECT = "SUSPECT"
 UNKNOWN = "UNKNOWN"
 ERROR = "ERROR"
 UNCONFIRMED = "UNCONFIRMED"
+DELISTED = "DELISTED"
 ALERTABLE = {IN_STOCK, PREORDER}
 
 DEFAULTS: dict = {
@@ -115,6 +116,20 @@ def blocked_reason(sig: dict, det: dict) -> str | None:
         return f"bot-protection element {sig['challenge_elements'][0]}"
     if body_len < 200 and not has_h1:
         return "near-empty page (likely blocked or not rendered)"
+    return None
+
+
+def redirect_problem(job_url: str, final_url: str | None) -> str | None:
+    """The configured page's identifier (last path segment) must survive any redirect."""
+    if not final_url or job_url.startswith("file:"):
+        return None
+    from urllib.parse import urlparse
+    seg = [s for s in urlparse(job_url).path.split("/") if s]
+    if not seg:
+        return None
+    key = seg[-1].rsplit(".", 1)[0].lower()
+    if key and key not in final_url.lower():
+        return f"redirected to {final_url[:90]} (product page removed?)"
     return None
 
 
@@ -231,6 +246,10 @@ def decide(sig: dict, job: dict, model: dict, det: dict) -> Result:
         return Result(WRONG_PAGE, [f"HTTP {status}: product page gone, update the URL"])
     if status and status >= 500:
         return Result(ERROR, [f"HTTP {status}"])
+
+    moved = redirect_problem(job.get("url", ""), sig.get("final_url"))
+    if moved:
+        return Result(DELISTED, [moved], title=page_title(sig))
 
     title = page_title(sig)
     problem = identity_problem(title, model)

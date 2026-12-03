@@ -214,3 +214,16 @@ def test_alert_flow(tmp_path, monkeypatch):
     for _ in range(4):
         run.handle_alerts(jobs, [R(detect.BLOCKED, ["HTTP 403"])], models, settings, send)
     assert len(sent) == 2 and "can't see" in sent[1][0]  # exactly one coverage warning per streak
+
+
+def test_redirect_to_category_is_delisted():
+    det = detect.merged_defaults(None)
+    model = {"must": ["play\\s*station\\W{0,3}5"], "must_not": [], "price_range": [700, 1250]}
+    sig = {"http_status": 200, "final_url": "https://www.thegoodguys.com.au/gaming/consoles/playstation-5-consoles",
+           "title": {"h1": "PlayStation 5 Consoles"}, "body_len": 5000, "raw_head": "", "buttons": []}
+    job = {"url": "https://www.thegoodguys.com.au/playstation-5-console-slim-166601"}
+    assert detect.decide(sig, job, model, det).status == detect.DELISTED
+    sig["final_url"] = job["url"] + "?srsltid=abc"
+    assert detect.decide(sig, job, model, det).status != detect.DELISTED
+    job2 = {"url": "https://store.sony.com.au/playstation-5-console/PLAYSTATION5PRO.html"}
+    assert detect.redirect_problem(job2["url"], "https://store.sony.com.au/playstation-5-console/PLAYSTATION5PRO.html") is None

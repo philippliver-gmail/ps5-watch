@@ -19,6 +19,8 @@ Loads 24 PS5 product pages across 10 Australian retailers in a real (headless) C
 
 Every URL is in `config.yaml`. To add one, paste it under the retailer with its model.
 
+**On GitHub Actions (4 Dec 2026):** EB Games, Amazon, Big W, Sony Store and The Gamesmen refuse automated access from GitHub's servers (403 / captcha), so they're set to `enabled: false`. The hosted watcher covers JB Hi-Fi, Target, Harvey Norman, Telstra and The Good Guys (currently delisted). Run it from a home machine to include the others.
+
 ## How it avoids false positives
 
 A page is `IN_STOCK` only if **all** of these hold, and then it's loaded a second time 20 s later and must say the same thing:
