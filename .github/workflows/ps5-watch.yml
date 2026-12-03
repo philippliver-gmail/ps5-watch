@@ -1,0 +1,69 @@
+name: ps5-watch
+
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"   # every 10 min (GitHub may delay scheduled runs a few minutes)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check | calibrate (screenshots to the 'calibration' branch) | notify-test"
+        type: choice
+        options: [check, calibrate, notify-test]
+        default: check
+
+permissions:
+  contents: write   # calibrate mode publishes screenshots to the 'calibration' branch
+  issues: write     # stock alerts are issues that @mention you
+
+concurrency:
+  group: ps5-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ inputs.mode || 'check' }}
+      PS5WATCH_CHANNEL: chrome            # the runner image ships Google Chrome; no browser download needed
+      ALERT_GITHUB_ISSUES: "1"
+      ALERT_MENTION: ${{ github.repository_owner }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # optional
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Restore state from the previous run
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Run
+        run: python run.py "$MODE"
+
+      - name: Save state
+        if: always() && hashFiles('state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}
+
+      - name: Publish calibration screenshots
+        if: env.MODE == 'calibrate'
+        working-directory: calibration
+        run: |
+          git init -q -b calibration
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "calibration run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" calibration

@@ -1,0 +1,137 @@
+# PS5 stock watcher: Australian retailers, first-party listings only.
+# URLs collected 3 Dec 2026. Run `python run.py calibrate` after any change and eyeball report.html.
+
+settings:
+  concurrency: 3              # retailers checked in parallel (one page at a time per retailer)
+  headless: true
+  channel: null               # set to "chrome" to drive your installed Google Chrome (gets blocked less)
+  executable_path: null
+  user_data_dir: .browser-profile   # keeps cookies between runs; delete the folder to reset
+  nav_timeout_s: 45
+  settle_ms: 5000
+  extra_wait_ms: 1500
+  polite_delay_s: [1.0, 3.0]
+  block_resources: [image, media, font]
+  confirm_delay_s: 20         # an in-stock result must repeat on a second load this many seconds later
+  realert_minutes: 30         # remind again if still in stock after this long
+  alert_on_preorder: true
+  blocked_alert_after_runs: 6 # tell me once if a page has been blocked/erroring this many runs in a row
+
+identity:
+  # Applied to every model: page title must not match any of these.
+  must_not_all:
+    - 'pre-?owned'
+    - 'refurb'
+    - 'renewed'
+    - '\bused\b'
+    - 'controller'
+    - 'dualsense'
+    - '\bcover'
+    - 'faceplate'
+    - 'vertical stand'
+    - 'disc drive'
+    - 'portal'
+    - 'vr ?2'
+    - 'headset'
+    - 'charging'
+    - 'deposit'
+    - 'gift ?card'
+
+models:
+  disc:
+    label: PS5 Slim (disc)
+    must: ['play\s*station\W{0,3}5|\bps\s?5\b']
+    must_not: ['digital', '\bpro\b']
+    price_range: [700, 1250]      # RRP $999.95
+  digital:
+    label: PS5 Slim Digital
+    must: ['play\s*station\W{0,3}5|\bps\s?5\b', 'digital']
+    must_not: ['\bpro\b']
+    price_range: [600, 1150]      # RRP $919.95
+  pro:
+    label: PS5 Pro
+    must: ['play\s*station\W{0,3}5|\bps\s?5\b', '\bpro\b']
+    must_not: []
+    price_range: [1000, 1750]     # RRP $1,399.95
+
+# Optional tuning. extra_<key> appends to a default list instead of replacing it.
+detection:
+  extra_negative_phrases: []
+  max_lca_buttons: 3
+
+retailers:
+  - id: jbhifi
+    name: JB Hi-Fi
+    products:
+      - {model: disc,    url: "https://www.jbhifi.com.au/products/ps5-playstation-5-console"}          # CFI-2100, SKU 835274
+      - {model: digital, url: "https://www.jbhifi.com.au/products/ps5-playstation-5-slim-digital-console-825gb"}  # SKU 835275
+      - {model: pro,     url: "https://www.jbhifi.com.au/products/ps5-playstation-5-pro-console"}
+
+  - id: ebgames
+    name: EB Games
+    products:
+      - {model: disc,    url: "https://www.ebgames.com.au/product/ps5/302139-playstation-5-slim-disc-console"}
+      - {model: digital, url: "https://www.ebgames.com.au/product/ps5/336155-playstation-5-825gb-digital-console"}
+      - {model: pro,     url: "https://www.ebgames.com.au/product/ps5/313202-playstation-5-pro-console"}
+
+  - id: amazon
+    name: Amazon AU
+    # Amazon's buy box has stable ids; only count it when Amazon AU itself is the seller.
+    title_selector: "#productTitle"
+    buy_button_selector: "#add-to-cart-button, #buy-now-button"
+    price_selector: "#corePrice_feature_div .a-offscreen, #corePriceDisplay_desktop_feature_div .a-offscreen"
+    seller_selector: "#tabular-buybox, #merchantInfoFeature_feature_div, #merchant-info, #offerDisplayFeatures_desktop"
+    seller_must_match: ['sold by\W{0,10}amazon']
+    seller_must_not_match: ['amazon resale', 'warehouse']
+    negatives_selector: "#availability, #outOfStock, #buybox, #desktop_buybox"
+    products:
+      - {model: digital, url: "https://www.amazon.com.au/dp/B0FTRYCKT1"}   # "Ships from and sold by Amazon AU"
+      - {model: pro,     url: "https://www.amazon.com.au/dp/B0DH4LCQV6"}
+      # disc: ASIN not confirmed yet. Add it here once you have the Amazon AU link.
+
+  - id: bigw
+    name: Big W
+    seller_must_not_match: ['big w market']
+    products:
+      - {model: disc,    url: "https://www.bigw.com.au/product/playstation-5-disc-console/p/447607"}   # CFI-2100
+      - {model: digital, url: "https://www.bigw.com.au/product/playstation-5-digital-console/p/685501"}
+      # pro: Big W lists one (shown sold out) but its URL isn't confirmed yet.
+
+  - id: target
+    name: Target
+    products:
+      - {model: disc,    url: "https://www.target.com.au/p/playstation-5-disc-console/69230875"}
+      - {model: digital, url: "https://www.target.com.au/p/playstation-5-console-digital-edition-825gb/72258354"}
+      - {model: pro,     url: "https://www.target.com.au/p/playstation-5-pro-console/71080888"}
+
+  - id: harveynorman
+    name: Harvey Norman
+    products:
+      - {model: disc,    url: "https://www.harveynorman.com.au/playstation-5-console-1tb.html"}
+      - {model: digital, url: "https://www.harveynorman.com.au/playstation-5-digital-edition-console-825gb.html"}
+      - {model: pro,     url: "https://www.harveynorman.com.au/ps5-playstation-5-pro-console.html", verified: false}  # best guess; WRONG_PAGE tells you if not
+
+  - id: goodguys
+    name: The Good Guys
+    products:   # The Good Guys doesn't range the Pro
+      - {model: disc,    url: "https://www.thegoodguys.com.au/playstation-5-console-slim-166601"}
+      - {model: digital, url: "https://www.thegoodguys.com.au/playstation-5-console-digital-edition-slim-171826"}
+
+  - id: sony
+    name: Sony Store AU
+    products:
+      - {model: disc,    url: "https://store.sony.com.au/playstation-5-console/PLAYSTATION5WSLIM.html"}
+      - {model: digital, url: "https://store.sony.com.au/playstation-5-console/PLAYSTATION5WDSLIM.html"}
+      - {model: pro,     url: "https://store.sony.com.au/playstation-5-console/PLAYSTATION5PRO.html"}
+
+  - id: gamesmen
+    name: The Gamesmen
+    products:
+      - {model: disc,    url: "https://www.gamesmen.com.au/playstation-5-disc-edition-console-slim"}
+      # digital / pro: current product URLs not confirmed (the old Slim Digital page says "No Longer Available").
+
+  - id: telstra
+    name: Telstra (outright)
+    products:
+      - {model: digital, url: "https://www.telstra.com.au/accessories/gaming-consoles/playstation/ps5-slim-digital-edition"}
+      - {model: pro,     url: "https://www.telstra.com.au/accessories/gaming-consoles/playstation/ps5-pro-console"}
