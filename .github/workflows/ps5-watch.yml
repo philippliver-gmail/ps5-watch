@@ -2,7 +2,7 @@ name: ps5-watch
 
 on:
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"   # every 10 min (GitHub may delay scheduled runs a few minutes)
+    - cron: "4,14,24,34,44,54 * * * *"   # every 10 min (GitHub may delay scheduled runs a few minutes)
   workflow_dispatch:
     inputs:
       mode:
