@@ -1,0 +1,23 @@
+{
+  "title": {
+    "h1": "www.ebgames.com.au",
+    "og": null,
+    "doc": "Just a moment..."
+  },
+  "ld_names": [],
+  "availability": [],
+  "structured_prices": [],
+  "buttons": [],
+  "scope_text": "www.ebgames.com.au\nPerforming security verification\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+  "price_selector_text": null,
+  "seller_text": null,
+  "negatives_text": null,
+  "visible_text": "www.ebgames.com.au\nPerforming security verification\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+  "badge_texts": [],
+  "excluded_containers": 1,
+  "raw_head": "www.ebgames.com.au\nPerforming security verification\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\nRay ID: a645032149559007\nPerformance and Security by Cloudflare\nPrivacy",
+  "body_len": 264,
+  "challenge_elements": [],
+  "http_status": 403,
+  "final_url": "https://www.ebgames.com.au/product/ps5/313202-playstation-5-pro-console"
+}

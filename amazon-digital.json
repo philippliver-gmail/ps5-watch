@@ -1,0 +1,25 @@
+{
+  "title": {
+    "h1": null,
+    "og": null,
+    "doc": "Server Busy"
+  },
+  "ld_names": [],
+  "availability": [],
+  "structured_prices": [],
+  "buttons": [],
+  "scope_text": "",
+  "price_selector_text": "",
+  "seller_text": "",
+  "negatives_text": "",
+  "visible_text": "Click the button below to continue shopping\nContinue shopping",
+  "badge_texts": [],
+  "excluded_containers": 1,
+  "raw_head": "Click the button below to continue shopping\nContinue shopping\n\u00a9 1996-2025, Amazon.com, Inc. or its affiliates",
+  "body_len": 109,
+  "challenge_elements": [
+    "form[action*=\"validateCaptcha\"]"
+  ],
+  "http_status": 200,
+  "final_url": "https://www.amazon.com.au/dp/B0FTRYCKT1"
+}
