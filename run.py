@@ -202,7 +202,8 @@ def main() -> int:
     a = ap.parse_args()
 
     if a.command == "notify-test":
-        sent = notify.send("PS5 watcher test", "If you can read this on your phone, alerts work.", "https://www.jbhifi.com.au/products/ps5-playstation-5-pro-console")
+        sent = notify.send("PS5 watcher test", "Test only, nothing is in stock. A real alert looks like this: it @mentions you and links straight to the product page.",
+                           "https://www.jbhifi.com.au/products/ps5-playstation-5-pro-console", urgent=True)
         return 0 if sent else 1
 
     cfg, settings, det, models = load_config(Path(a.config))
